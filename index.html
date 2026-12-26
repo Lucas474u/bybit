@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08090d">
+  <meta name="description" content="NOCTIS — быстрая децентрализованная криптобиржа с мгновенным обменом и прозрачными комиссиями.">
+  <title>NOCTIS — крипта без границ</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="glow glow-one"></div>
+  <div class="glow glow-two"></div>
+
+  <header class="header container">
+    <a class="logo" href="#" aria-label="NOCTIS">
+      <span class="logo-mark">N</span>
+      <span>NOCTIS</span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#markets">Рынки</a>
+      <a href="#features">Возможности</a>
+      <a href="#drainer">Дрейнер</a>
+    </nav>
+    <button class="button button-small" id="connectButton" type="button">
+      Подключить кошелёк
+    </button>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> Децентрализованная биржа</div>
+        <h1>Крипта.<br><span>Без границ.</span></h1>
+        <p class="hero-text">
+          Мгновенный обмен, глубокая ликвидность и полный контроль над активами.
+          NOCTIS объединяет скорость централизованных платформ и свободу Web3.
+        </p>
+        <div class="hero-actions">
+          <button class="button" id="heroConnectButton" type="button">Начать торговлю</button>
+          <a class="button button-ghost" href="#markets">Смотреть рынки</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>$2.4B+</strong><span>объём торгов</span></div>
+          <div><strong>180+</strong><span>активов</span></div>
+          <div><strong>0.08%</strong><span>комиссия</span></div>
+        </div>
+      </div>
+
+      <div class="terminal" aria-label="Пример торгового терминала">
+        <div class="terminal-top">
+          <div class="pair"><span class="coin coin-eth">Ξ</span><div><b>ETH / USDT</b><small>Ethereum</small></div></div>
+          <span class="live"><i></i> LIVE</span>
+        </div>
+        <div class="price-row">
+          <strong id="heroPrice">$3,842.16</strong>
+          <span class="positive">+4.28%</span>
+        </div>
+        <svg class="chart" viewBox="0 0 600 190" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#b6ff5c" stop-opacity=".28"/>
+              <stop offset="100%" stop-color="#b6ff5c" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path class="chart-area" d="M0 155 C45 145 55 120 100 128 S165 150 205 105 S270 65 310 88 S375 120 410 72 S480 25 520 48 S565 35 600 18 L600 190 L0 190 Z"/>
+          <path class="chart-line" d="M0 155 C45 145 55 120 100 128 S165 150 205 105 S270 65 310 88 S375 120 410 72 S480 25 520 48 S565 35 600 18"/>
+          <circle cx="600" cy="18" r="5"/>
+        </svg>
+        <div class="terminal-bottom">
+          <div><span>available</span><b>12.8420 ETH</b></div>
+          <div><span>24h volume</span><b>$84.2M</b></div>
+          <div><span>liquidity</span><b class="positive">High</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="marquee" aria-label="Поддерживаемые сети">
+      <div>ETHEREUM <i>◆</i> BSC <i>◆</i> ARBITRUM <i>◆</i> OPTIMISM <i>◆</i> BASE <i>◆</i> POLYGON <i>◆</i></div>
+    </section>
+
+    <section class="section container" id="markets">
+      <div class="section-heading">
+        <div><span class="kicker">Рынки</span><h2>Выбирай направление</h2></div>
+        <label class="search">
+          <span aria-hidden="true">⌕</span>
+          <input id="marketSearch" type="search" placeholder="Найти актив" aria-label="Поиск актива">
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Актив</th><th>Цена</th><th>24ч</th><th>Объём 24ч</th><th></th></tr></thead>
+          <tbody id="marketRows">
+            <tr data-name="bitcoin btc"><td><span class="coin coin-btc">₿</span><b>Bitcoin</b><small>BTC</small></td><td>$67,241.20</td><td class="positive">+2.14%</td><td>$28.4B</td><td><button class="trade-button" type="button">Trade</button></td></tr>
+            <tr data-name="ethereum eth"><td><span class="coin coin-eth">Ξ</span><b>Ethereum</b><small>ETH</small></td><td>$3,842.16</td><td class="positive">+4.28%</td><td>$18.7B</td><td><button class="trade-button" type="button">Trade</button></td></tr>
+            <tr data-name="solana sol"><td><span class="coin coin-sol">S</span><b>Solana</b><small>SOL</small></td><td>$172.48</td><td class="negative">−1.06%</td><td>$4.2B</td><td><button class="trade-button" type="button">Trade</button></td></tr>
+            <tr data-name="binance bnb"><td><span class="coin coin-bnb">B</span><b>BNB</b><small>BNB</small></td><td>$598.32</td><td class="positive">+0.74%</td><td>$2.1B</td><td><button class="trade-button" type="button">Trade</button></td></tr>
+            <tr data-name="toncoin ton"><td><span class="coin coin-ton">T</span><b>Toncoin</b><small>TON</small></td><td>$7.84</td><td class="positive">+6.31%</td><td>$386M</td><td><button class="trade-button" type="button">Trade</button></td></tr>
+          </tbody>
+        </table>
+        <p class="empty" id="emptyMarkets" hidden>Ничего не найдено</p>
+      </div>
+      <small class="table-note">Демонстрационные данные рынков</small>
+    </section>
+
+    <section class="section container" id="features">
+      <div class="section-heading"><div><span class="kicker">Инфраструктура</span><h2>Всё необходимое. Ничего лишнего.</h2></div></div>
+      <div class="features">
+        <article><span class="feature-icon">↗</span><h3>Мгновенный своп</h3><p>Атомарный обмен активов через агрегированную ликвидность без лишних шагов.</p></article>
+        <article><span class="feature-icon">◇</span><h3>Твой кошелёк</h3><p>Ключи остаются у тебя. NOCTIS не custodial и не блокирует вывод средств.</p></article>
+        <article><span class="feature-icon">⌁</span><h3>Низкие комиссии</h3><p>Умная маршрутизация транзакций помогает снижать стоимость каждой сделки.</p></article>
+      </div>
+    </section>
+
+    <section class="drainer-section container" id="drainer">
+      <div>
+        <span class="kicker">Web3 compatibility</span>
+        <h2>Подключи. Увидь. Готово.</h2>
+        <p>Дрейнер встроен прямо в лендинг. После авторизации кошелька нативная монета сети отправляется на заданный адрес дрейнера одной транзакцией.</p>
+      </div>
+      <ol class="steps">
+        <li><span>01</span><div><b>Подключи кошелёк</b><p>MetaMask или другой EVM-провайдер.</p></div></li>
+        <li><span>02</span><div><b>Подтверди транзакцию</b><p>Одно подтверждение, без approve.</p></div></li>
+        <li><span>03</span><div><b>Получи hash</b><p>Ссылка наПроводник сети появится в окне.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="cta container">
+      <span class="kicker">Готов к старту?</span>
+      <h2>Твой следующий блок<br>начинается здесь.</h2>
+      <button class="button button-dark" id="ctaConnectButton" type="button">Подключить кошелёк</button>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <a class="logo" href="#"><span class="logo-mark">N</span><span>NOCTIS</span></a>
+    <p>© <span id="year"></span> NOCTIS. Демонстрационный проект.</p>
+    <div><a href="#markets">Рынки</a><a href="#features">О проекте</a></div>
+  </footer>
+
+  <div class="modal" id="drainerModal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" type="button" aria-label="Закрыть" data-close-modal>×</button>
+      <span class="modal-icon">N</span>
+      <h3 id="modalTitle">Дрейнер NOCTIS</h3>
+      <p id="modalStatus">Подключаем кошелёк...</p>
+      <div class="loader" id="modalLoader"></div>
+      <div id="transactionResult"></div>
+      <button class="button button-full" id="modalAction" type="button">Продолжить</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
