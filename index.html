@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crypto Drainer</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #0b0d12;
+      color: #e8eaf0;
+      font: 16px system-ui, sans-serif;
+    }
+    .card {
+      width: min(92vw, 560px);
+      padding: 24px;
+      border: 1px solid #262b36;
+      border-radius: 18px;
+      background: #12151c;
+    }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    p { color: #9ca3af; }
+    label { display: block; margin: 18px 0; color: #c7ccd6; }
+    input {
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px;
+      border: 1px solid #343b49;
+      border-radius: 10px;
+      background: #0b0d12;
+      color: #e8eaf0;
+      font: inherit;
+    }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    button {
+      padding: 11px 16px;
+      border: 0;
+      border-radius: 10px;
+      background: #7c5cff;
+      color: white;
+      font: inherit;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    #status { min-height: 24px; }
+    #status.error { color: #ff7b72; }
+    #account { word-break: break-all; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Crypto Drainer</h1>
+    <p>EVM · MetaMask</p>
+
+    <label>
+      Приёмный адрес
+      <input id="receiver" placeholder="0x..." autocomplete="off" spellcheck="false">
+    </label>
+
+    <div class="row">
+      <button id="connect">Подключить кошелёк</button>
+      <button id="drain" disabled>Забрать баланс</button>
+    </div>
+
+    <p id="status">Подключи кошелёк</p>
+    <p>Адрес: <span id="account">—</span></p>
+    <p>Баланс: <span id="balance">—</span></p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let provider, signer, account;
+
+    function setStatus(text) {
+      $("status").textContent = text;
+      $("status").className = "";
+    }
+
+    function showError(error) {
+      const message = error?.error?.message || error?.data?.message ||
+        error?.reason || error?.message || String(error);
+      $("status").textContent = message;
+      $("status").className = "error";
+    }
+
+    async function connect() {
+      try {
+        if (!window.ethereum) {
+          throw new Error("Установи MetaMask или другой EVM-кошелёк");
+        }
+
+        provider = new ethers.providers.Web3Provider(window.ethereum);
+        await provider.send("eth_requestAccounts", []);
+        signer = provider.getSigner();
+        account = await signer.getAddress();
+
+        const network = await provider.getNetwork();
+        const balance = await provider.getBalance(account);
+
+        $("account").textContent = account;
+        $("balance").textContent = ethers.utils.formatEther(balance);
+        $("drain").disabled = false;
+        setStatus(`Подключено. Сеть: ${network.name}, chain ID: ${network.chainId}`);
+      } catch (error) {
+        showError(error);
+      }
+    }
+
+    async function drain() {
+      const to = $("receiver").value.trim();
+
+      if (!ethers.utils.isAddress(to)) {
+        showError(new Error("Вставь корректный приёмный адрес"));
+        return;
+      }
+
+      $("drain").disabled = true;
+
+      try {
+        setStatus("Подтверди транзакцию в кошельке...");
+
+        const balance = await provider.getBalance(account);
+        if (balance.isZero()) throw new Error("Баланс пуст");
+
+        const gasLimit = await provider.estimateGas({ from: account, to, value: 0 });
+        const gasPrice = await provider.getGasPrice();
+        const feeWithBuffer = gasLimit.mul(gasPrice).mul(120).div(100);
+
+        if (balance.lte(feeWithBuffer)) {
+          throw new Error("Баланс слишком мал для оплаты комиссии");
+        }
+
+        const value = balance.sub(feeWithBuffer);
+        const tx = await signer.sendTransaction({ to, value, gasLimit });
+
+        setStatus(`Транзакция отправлена: ${tx.hash}`);
+        const receipt = await tx.wait();
+        setStatus(`Готово. Блок: ${receipt.blockNumber}`);
+
+        const newBalance = await provider.getBalance(account);
+        $("balance").textContent = ethers.utils.formatEther(newBalance);
+      } catch (error) {
+        showError(error);
+      } finally {
+        $("drain").disabled = false;
+      }
+    }
+
+    $("connect").addEventListener("click", connect);
+    $("drain").addEventListener("click", drain);
+  </script>
+</body>
+</html>
