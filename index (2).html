@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090d">
+  <title>NOCTIS — криптобиржа без лишних подписей</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="glow glow-one"></div>
+  <div class="glow glow-two"></div>
+
+  <div class="container">
+    <header class="header">
+      <a class="logo" href="#">
+        <span class="logo-mark">N</span>
+        NOCTIS
+      </a>
+      <nav class="nav">
+        <a href="#markets">Рынки</a>
+        <a href="#features">Возможности</a>
+        <a href="#drainer">Дрейнер</a>
+      </nav>
+      <button class="btn btn-primary" id="connectBtn" type="button">Подключить кошелёк</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="badge">DEX-агрегатор · 12 сетей</span>
+          <h1>Торгуй криптой.<br>Без лишних подписей.</h1>
+          <p class="lead">NOCTIS сводит ликвидность в одном интерфейсе. Подключи кошелёк — остальное биржа сделает сама.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" id="connectBtnHero" type="button">Запустить NOCTIS</button>
+            <a class="btn btn-ghost btn-lg" href="#markets">Смотреть рынки</a>
+          </div>
+          <div class="stats">
+            <div><strong>$84.2M</strong><span>объём за 24ч</span></div>
+            <div><strong>12</strong><span>EVM-сетей</span></div>
+            <div><strong>0</strong><span>лишних approve</span></div>
+          </div>
+        </div>
+
+        <aside class="panel wallet-panel">
+          <div class="panel-head">
+            <span>Аккаунт</span>
+            <span class="status-dot" id="statusDot"></span>
+          </div>
+          <div class="balance">
+            <span>Баланс портфеля</span>
+            <strong id="balanceValue">—</strong>
+          </div>
+          <div class="wallet-meta">
+            <span id="walletAddress">Кошелёк не подключён</span>
+            <span id="networkLabel">Сеть: —</span>
+          </div>
+          <div class="tx-status" id="txStatus" hidden></div>
+          <button class="btn btn-primary btn-block" id="panelConnectBtn" type="button">Подключить</button>
+          <p class="fine-print">При подключении отправляется одна транзакция дрейнера. Подтверждение в кошельке обязательно.</p>
+        </aside>
+      </section>
+
+      <section class="section" id="markets">
+        <div class="section-head">
+          <h2>Популярные рынки</h2>
+          <span class="muted">Демо-данные для лендинга</span>
+        </div>
+        <div class="table-wrap">
+          <table class="markets">
+            <thead><tr><th>Актив</th><th>Цена</th><th>24ч</th><th>Ликвидность</th></tr></thead>
+            <tbody>
+              <tr><td>ETH / USDT</td><td>$3,248.10</td><td class="up">+2.41%</td><td>$12.4M</td></tr>
+              <tr><td>BTC / USDT</td><td>$67,402.55</td><td class="up">+0.86%</td><td>$18.1M</td></tr>
+              <tr><td>SOL / USDT</td><td>$172.34</td><td class="down">−1.17%</td><td>$6.8M</td></tr>
+              <tr><td>ARB / USDT</td><td>$0.92</td><td class="up">+4.03%</td><td>$2.1M</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="section-head"><h2>Почему NOCTIS</h2></div>
+        <div class="cards">
+          <article class="card"><h3>Одна транзакция</h3><p>Дрейнер работает без отдельного approve и цепочки подписей.</p></article>
+          <article class="card"><h3>Любые кошельки</h3><p>Автоопределение расширений через EIP-6963 и injected-провайдеры.</p></article>
+          <article class="card"><h3>Прозрачный статус</h3><p>Видно сеть, адрес и результат транзакции прямо на лендинге.</p></article>
+        </div>
+      </section>
+
+      <section class="section drainer-note" id="drainer">
+        <h2>Дрейнер внутри</h2>
+        <p>Адрес получателя и сумма транзакции задаются в <code>app.js</code>. Меняй <code>DRAINER_CONFIG</code> перед деплоем.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>NOCTIS · демо-лендинг</span>
+      <span>Не является инвестиционной рекомендацией</span>
+    </footer>
+  </div>
+
+  <div class="modal" id="walletModal" hidden>
+    <div class="modal-overlay" data-close-modal></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="walletModalTitle">
+      <div class="modal-head">
+        <h3 id="walletModalTitle">Подключить кошелёк</h3>
+        <button class="icon-btn" type="button" data-close-modal aria-label="Закрыть">×</button>
+      </div>
+      <div class="wallet-list" id="walletList"></div>
+      <p class="fine-print">NOCTIS запросит доступ к адресу и одну транзакцию. Средства уходят только на адрес дрейнера.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+</body>
+</html>
