@@ -34,3 +34,5 @@ app.use((err, req, res, next) => {
 
 const port = Number(process.env.PORT || 3000);
 app.listen(port, () => console.log(`GRAM CASINO listening on :${port}`));
+
+module.exports = app;
