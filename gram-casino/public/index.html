@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05070d">
+<title>GRAM CASINO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script defer src="/js/app.js"></script>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><b>G</b> GRAM <span>CASINO</span></div>
+    <button class="avatar" id="profile-short" data-open="profile">G</button>
+  </header>
+
+  <main>
+    <section class="screen active" id="home">
+      <div class="intro">
+        <small>TELEGRAM GAME HUB</small>
+        <h1>Привет, <span id="player-name">игрок</span></h1>
+        <p>Стекло. Скорость. Твоя игра.</p>
+      </div>
+      <div class="balance glass">
+        <div class="row"><small>БАЛАНС GRAM</small><i>ACCOUNT</i></div>
+        <strong id="balance">—</strong>
+        <div class="row"><span>Нативный актив сети TON</span><button class="small-btn" data-open="wallet">Пополнить +</button></div>
+      </div>
+      <div class="section-head"><div><small>CHOOSE YOUR GAME</small><h2>Игровая зона</h2></div></div>
+      <div class="games">
+        <button class="game glass crash" data-open="crash">
+          <svg><use href="/icons.svg#i-rocket"/></svg>
+          <small>ARCADE</small><strong>CRASH</strong><span>Поймай множитель ↗</span>
+        </button>
+        <button class="game glass mines" data-open="mines">
+          <svg><use href="/icons.svg#i-mines"/></svg>
+          <small>STRATEGY</small><strong>MINES</strong><span>Найди безопасные клетки ↗</span>
+        </button>
+        <button class="game glass cases" data-open="cases">
+          <svg><use href="/icons.svg#i-case"/></svg>
+          <small>OPEN</small><strong>CASES</strong><span>Открой кейс ↗</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="screen" id="crash">
+      <div class="heading">
+        <button class="back glass" data-open="home"><svg><use href="/icons.svg#i-back"/></svg></button>
+        <div><small>ARCADE MODE</small><h1>CRASH<span>.</span></h1></div>
+      </div>
+      <div class="crash-stage glass">
+        <div class="sky">
+          <div class="mult" id="mult">1.00×</div>
+          <img id="rocket" src="/assets/rocket.png" alt="Ракета для Crash">
+          <div class="flight"></div>
+          <div class="crash-state" id="crash-state">ОЖИДАНИЕ</div>
+        </div>
+        <div class="stage-foot"><span>Серверный игровой раунд</span><span id="crash-round">—</span></div>
+      </div>
+      <div class="glass controls">
+        <label>Ставка <input id="crash-stake" type="number" min="0.01" step="0.01" value="1"></label>
+        <button class="primary" id="crash-start">Начать раунд</button>
+        <button class="secondary" id="crash-cashout" disabled>Забрать</button>
+        <p class="hint" id="crash-hint">Раунд считается на сервере.</p>
+      </div>
+    </section>
+
+    <section class="screen" id="mines">
+      <div class="heading">
+        <button class="back glass" data-open="home"><svg><use href="/icons.svg#i-back"/></svg></button>
+        <div><small>STRATEGY MODE</small><h1>MINES<span>.</span></h1></div>
+      </div>
+      <div class="glass controls">
+        <div class="row">
+          <label>Ставка <input id="mines-stake" type="number" min="0.01" step="0.01" value="1"></label>
+          <label>Мины
+            <select id="mine-count">
+              <option>3</option><option selected>5</option><option>7</option>
+              <option>10</option><option>15</option><option>20</option>
+            </select>
+          </label>
+        </div>
+        <div class="mine-board" id="mine-board"></div>
+        <div class="row">
+          <span id="mine-mult">Множитель: 1.00×</span>
+          <button class="primary" id="mines-start">Новый раунд</button>
+        </div>
+        <button class="secondary" id="mines-cashout" disabled>Забрать выигрыш</button>
+        <p class="hint">Клетки и множитель рассчитываются сервером.</p>
+      </div>
+    </section>
+
+    <section class="screen" id="cases">
+      <div class="heading">
+        <button class="back glass" data-open="home"><svg><use href="/icons.svg#i-back"/></svg></button>
+        <div><small>OPEN CASE</small><h1>CASES<span>.</span></h1></div>
+      </div>
+      <div class="cases-grid">
+        <button class="case-card glass" data-case="standard">
+          <img src="/assets/case-1.png" alt="Standard case">
+          <b>Standard</b><small>Шанс до 4×</small>
+        </button>
+        <button class="case-card glass" data-case="premium">
+          <img src="/assets/case-2.png" alt="Premium case">
+          <b>Premium</b><small>Шанс до 8×</small>
+        </button>
+        <button class="case-card glass" data-case="legend">
+          <img src="/assets/case-3.png" alt="Legend case">
+          <b>Legend</b><small>Шанс до 15×</small>
+        </button>
+      </div>
+      <div class="glass controls">
+        <label>Ставка <input id="case-stake" type="number" min="0.01" step="0.01" value="1"></label>
+        <button class="primary" id="case-open" disabled>Открыть кейс</button>
+        <div class="case-result" id="case-result">Выбери кейс</div>
+      </div>
+    </section>
+
+    <section class="screen" id="wallet">
+      <div class="heading">
+        <button class="back glass" data-open="home"><svg><use href="/icons.svg#i-back"/></svg></button>
+        <div><small>PAYMENTS</small><h1>КОШЕЛЁК<span>.</span></h1></div>
+      </div>
+      <div class="glass controls">
+        <h2>Пополнение</h2>
+        <label>Сумма <input id="deposit-amount" type="number" min="0.1" step="0.1" value="5"></label>
+        <button class="primary" id="cryptobot">CryptoBot</button>
+        <button class="secondary" id="xrocket">xRocket</button>
+        <label>Сумма в Stars <input id="stars-amount" type="number" min="1" step="1" value="50"></label>
+        <button class="secondary" id="stars">Telegram Stars</button>
+        <p class="hint">После оплаты баланс зачисляется автоматически.</p>
+      </div>
+    </section>
+
+    <section class="screen" id="profile">
+      <div class="heading">
+        <button class="back glass" data-open="home"><svg><use href="/icons.svg#i-back"/></svg></button>
+        <div><small>PLAYER ACCOUNT</small><h1>ПРОФИЛЬ<span>.</span></h1></div>
+      </div>
+      <div class="glass profile">
+        <div id="avatar">G</div>
+        <h2 id="profile-name">GRAM Player</h2>
+        <p id="profile-id">Telegram user</p>
+        <p>Баланс: <b id="profile-balance">—</b> GRAM</p>
+      </div>
+      <div class="section-head"><div><small>DAILY PROGRESS</small><h2>Задания</h2></div></div>
+      <div class="glass task"><div><b>Ежедневный визит</b><small>Зайди в приложение</small></div><button data-task="daily">Забрать</button></div>
+      <div class="glass task"><div><b>Открой Crash</b><small>Познакомься с режимом</small></div><button data-task="opened_crash">Забрать</button></div>
+      <div class="glass task"><div><b>Открой Mines</b><small>Познакомься с режимом</small></div><button data-task="opened_mines">Забрать</button></div>
+      <div class="glass task"><div><b>Открой Cases</b><small>Посмотри кейсы</small></div><button data-task="opened_cases">Забрать</button></div>
+    </section>
+  </main>
+
+  <nav>
+    <button class="active" data-open="home"><svg><use href="/icons.svg#i-home"/></svg><small>Главная</small></button>
+    <button data-open="crash"><svg><use href="/icons.svg#i-rocket"/></svg><small>Crash</small></button>
+    <button data-open="mines"><svg><use href="/icons.svg#i-mines"/></svg><small>Mines</small></button>
+    <button data-open="cases"><svg><use href="/icons.svg#i-case"/></svg><small>Cases</small></button>
+    <button data-open="profile"><svg><use href="/icons.svg#i-profile"/></svg><small>Профиль</small></button>
+  </nav>
+  <div class="toast" id="toast"></div>
+</div>
+</body>
+</html>
